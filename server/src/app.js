@@ -36,21 +36,6 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Root endpoint
-app.get('/', (req, res) => {
-  res.json({
-    name: 'CheckOil API',
-    version: '1.0.0',
-    endpoints: {
-      usage: '/api/usage',
-      rollover: '/api/rollover',
-      summary: '/api/summary',
-      cards: '/api/cards',
-      notifications: '/api/notifications'
-    }
-  });
-});
-
 // Serve static files in production
 if (process.env.NODE_ENV === 'production') {
   const clientDist = path.join(__dirname, '../../client/dist');
@@ -58,10 +43,25 @@ if (process.env.NODE_ENV === 'production') {
 
   // SPA fallback - serve index.html for non-API routes
   app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) {
+    if (req.path.startsWith('/api') || req.path === '/health') {
       return next();
     }
     res.sendFile(path.join(clientDist, 'index.html'));
+  });
+} else {
+  // Root endpoint (development only)
+  app.get('/', (req, res) => {
+    res.json({
+      name: 'CheckOil API',
+      version: '1.0.0',
+      endpoints: {
+        usage: '/api/usage',
+        rollover: '/api/rollover',
+        summary: '/api/summary',
+        cards: '/api/cards',
+        notifications: '/api/notifications'
+      }
+    });
   });
 }
 
