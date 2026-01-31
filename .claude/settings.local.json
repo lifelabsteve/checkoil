@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run db:init:*)",
+      "Bash(npm run db:seed:*)",
+      "Bash(npm run dev:*)",
+      "Bash(ip addr:*)",
+      "Bash(powershell.exe \"\\(Get-NetIPAddress -AddressFamily IPv4 | Where-Object {\\($_.IPAddress -like ''192.168.*''\\) -or \\($_.IPAddress -like ''10.0.*''\\) -or \\($_.IPAddress -like ''172.*''\\)} | Where-Object {$_.PrefixOrigin -ne ''WellKnown''}\\).IPAddress\")",
+      "Bash(lsof:*)",
+      "Bash(xargs kill -9)",
+      "Bash(python3:*)",
+      "Bash(node:*)",
+      "Bash(ls:*)",
+      "Bash(netstat:*)",
+      "Bash(ss:*)",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(journalctl:*)",
+      "Bash(pgrep:*)",
+      "Bash(command -v:*)",
+      "Bash(npx localtunnel --port 5173)",
+      "Bash(chmod:*)",
+      "Bash(npm run install:all:*)",
+      "Bash(pkill:*)",
+      "Bash(fuser:*)",
+      "Bash(npx ngrok --version)"
+    ]
+  }
+}
