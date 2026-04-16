@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import MonthGrid from './components/MonthGrid.jsx';
 import RolloverModal from './components/RolloverModal.jsx';
+import BackupRestore from './components/BackupRestore.jsx';
 import { api } from './services/api.js';
 import './App.css';
 
@@ -78,6 +79,7 @@ function App() {
         <p className="footer-note">
           각 칸을 클릭하여 해당 카드의 사용량을 입력하세요. 같은 분기 안에서만 다음 달로 이월 가능합니다.
         </p>
+        <BackupRestore />
       </footer>
 
       {showRolloverModal && (

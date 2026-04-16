@@ -7,6 +7,7 @@ import rolloverRoutes from './routes/rollover.js';
 import summaryRoutes from './routes/summary.js';
 import cardsRoutes from './routes/cards.js';
 import notificationsRoutes from './routes/notifications.js';
+import adminRoutes from './routes/admin.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +31,7 @@ app.use('/api/rollover', rolloverRoutes);
 app.use('/api/summary', summaryRoutes);
 app.use('/api/cards', cardsRoutes);
 app.use('/api/notifications', notificationsRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
