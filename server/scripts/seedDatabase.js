@@ -20,7 +20,7 @@ try {
   console.log('✓ Fuel cards created');
 
   // Get card IDs
-  const cards = db.prepare('SELECT id, card_name FROM fuel_cards').all();
+  const cards = db.prepare('SELECT id, card_name, default_monthly_liters FROM fuel_cards').all();
 
   // Create allocations for current year (2026)
   const year = new Date().getFullYear();
@@ -31,7 +31,7 @@ try {
 
   for (const card of cards) {
     for (let month = 1; month <= 12; month++) {
-      insertAllocation.run(card.id, year, month, 40, 0);
+      insertAllocation.run(card.id, year, month, card.default_monthly_liters, 0);
     }
     console.log(`✓ Created allocations for ${card.card_name} (${year})`);
   }

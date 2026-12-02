@@ -10,6 +10,7 @@
     "client:dev": "cd client && npm run dev",
     "db:init": "cd server && npm run db:init",
     "db:seed": "cd server && npm run db:seed",
+    "db:migrate": "cd server && npm run db:migrate",
     "build": "cd client && npm run build",
     "start": "cd server && npm start",
     "backup": "node scripts/backup.js",

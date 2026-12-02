@@ -54,7 +54,7 @@ npm start
 
 **Quarter-based rollover constraint:** Rollovers only allowed within same quarter (Q1: Jan-Mar, Q2: Apr-Jun, Q3: Jul-Sep, Q4: Oct-Dec). Check `client/src/utils/quarterUtils.js` and `server/src/services/rolloverService.js`.
 
-**Monthly allocation:** Each card gets 40L/month base allocation + any rollover from previous month within same quarter.
+**Monthly allocation:** Each card gets its `fuel_cards.default_monthly_liters` (40L; 홍석환 50L from 2026-11) base allocation + any rollover from previous month within same quarter. One-off data changes live in `server/scripts/migrateData.js` (idempotent, runs on every start).
 
 **Balance validation:** Usage records are validated against remaining balance before insert/update in `usageService.js`.
 

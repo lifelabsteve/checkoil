@@ -13,6 +13,8 @@ const UsageModal = ({ year, month, cards, preselectedCard, onClose }) => {
 
   useEffect(() => {
     if (selectedCardId) {
+      const card = cards.find(c => c.id === parseInt(selectedCardId));
+      if (card?.default_monthly_liters) setLiters(String(card.default_monthly_liters));
       loadBalance();
     }
   }, [selectedCardId]);

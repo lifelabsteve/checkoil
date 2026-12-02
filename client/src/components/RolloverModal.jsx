@@ -10,6 +10,8 @@ const RolloverModal = ({ year, month, cards, onClose }) => {
   const [error, setError] = useState(null);
 
   const nextMonth = getNextMonth(year, month);
+  const selectedCard = cards.find(c => c.id === parseInt(selectedCardId));
+  const nextBase = selectedCard?.default_monthly_liters ?? 40;
   const canPerformRollover = month !== 12 && canRollover(month, nextMonth.month);
 
   useEffect(() => {
@@ -142,9 +144,9 @@ const RolloverModal = ({ year, month, cards, onClose }) => {
                   <h4>이월 후 예상</h4>
                   <div>
                     {nextMonth.year}년 {formatMonth(nextMonth.month)} 할당량:
-                    <strong> {40 + parseFloat(amount)}L</strong>
+                    <strong> {nextBase + parseFloat(amount)}L</strong>
                     <span className="breakdown">
-                      (기본 40L + 이월 {parseFloat(amount).toFixed(1)}L)
+                      (기본 {nextBase}L + 이월 {parseFloat(amount).toFixed(1)}L)
                     </span>
                   </div>
                 </div>
